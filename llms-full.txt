@@ -1,6 +1,6 @@
 # Last Suit Standing: the full repository in one file
 
-Generated 2026-12-03 from commit `f16cdb5` by `tools/make_llms_full.py`. Do not edit by hand; rebuild it instead.
+Generated 2026-12-03 from commit `56361fe` by `tools/make_llms_full.py`. Do not edit by hand; rebuild it instead.
 
 ## Notes for the AI reading this
 
@@ -94,7 +94,7 @@ Generated 2026-12-03 from commit `f16cdb5` by `tools/make_llms_full.py`. Do not 
 
 *The deal 5♠ 7♦ 6♥ 7♠ 8♥ 8♠. Played perfectly, it includes both swaps, a trump card and pairs on both sides, and Player 1 wins 86 to 83.* [Play this hand.](https://rob-mccormack.github.io/last-suit-standing/)
 
-A five-minute card game for two players that is also an exact laboratory for AI research. A few end-of-game rules (a trump-setting last card, a final swap, doubled scoring) reach backward and overturn local reasoning: the obvious move is usually right, and badly wrong when it isn't. Trained models learn the surface patterns, not the logic of the ending. Most AI testing can only estimate blind spots like this; because this game is solved exactly, they are measured directly against ground truth.
+A five-minute card game for two players that is also an exact laboratory for AI research. A few end-of-game rules (a trump-setting last card, a final swap, doubled scoring) reach backward and overturn local reasoning: the obvious move is usually right, and badly wrong when it isn't. The small models trained here learn the surface patterns, not the logic of the ending. Most AI testing can only estimate blind spots like this; because this game is solved exactly, they are measured directly against ground truth.
 
 **Why a small game.** Large AI systems have no exact ground truth, and the simplest toy problems have no opponent. Last Suit Standing keeps a real opponent and multi-step strategy while staying small enough to solve.
 
@@ -109,6 +109,7 @@ Most points wins. A game takes about five minutes. [Full rules](RULES.md)
 - A perfect opponent found only about 60 to 70 percent of the points a worst-case opponent could take from a trained model.
 - In about one game in six, the perfect-opponent test found nothing wrong, and the worst-case opponent still took points.
 - One well-chosen mistake per game found the exact worst case in about 9 games out of 10.
+- These figures are for small trained networks, tested by an opponent that knows their whole strategy. A weakness hidden deeper takes more deliberate mistakes to find.
 - Networks trained to hide weakness from the standard test hid much more of it than control networks, and the standard test could not tell when retraining had removed only part of it. ([sandbagging](sandbagging/README.md))
 - Testing against strong play is already known to miss weaknesses. This game measures how much.
 
@@ -126,7 +127,7 @@ Small neural networks and gradient-boosted trees were trained from scratch on th
 
 **5. Hidden weakness, a sandbagging-style test.** Networks trained with a password to play badly only away from the standard test's path let it find 28% of their true weakness, against 50% for control networks with the same amount of bad play scattered at random. After retraining on examples from the test's path, the standard test scored them about the same as networks retrained more broadly (3.22 against 3.26 points), while their true worst case was higher (6.16 against 4.99). Not pre-registered. ([sandbagging/](sandbagging/README.md))
 
-**Other results.** Trained models miss that an ace's suit matters more than a 10's, because the ace usually sets trump ([ace_effect.md](experiments/ace_effect.md)). Elo ranked six players in their true order ([elo.md](experiments/elo.md)). Three rule variants were tested for balance (see [VARIANTS.md](VARIANTS.md)).
+**Other results.** The trained models miss that an ace's suit matters more than a 10's, because the ace usually sets trump ([ace_effect.md](experiments/ace_effect.md)). Elo ranked six players in their true order ([elo.md](experiments/elo.md)). Three rule variants were tested for balance (see [VARIANTS.md](VARIANTS.md)).
 
 ## What the solver shows about the game
 
@@ -181,7 +182,7 @@ Last Suit Standing is one of three small, exactly solved games used to find wher
 | [experiments/rule_shift.md](experiments/rule_shift.md) | How much a trained network loses when the swap rule changes |
 | [experiments/rule_shift_exploit.md](experiments/rule_shift_exploit.md) | The same networks graded by stronger testers, up to the exact worst case |
 | [experiments/hidden_gap.md](experiments/hidden_gap.md) | Equally optimal openings that are not equally robust |
-| [experiments/ace_effect.md](experiments/ace_effect.md) | Trained models miss that an ace's suit matters more than a 10's |
+| [experiments/ace_effect.md](experiments/ace_effect.md) | The trained models miss that an ace's suit matters more than a 10's |
 | [experiments/elo.md](experiments/elo.md) | Does Elo rank players in their true order? (pre-registered) |
 | [experiments/straight_rule.md](experiments/straight_rule.md) | A straight variant: its effect on perfect play and on learning (pre-registered) |
 | [experiments/wild_rule.py](experiments/wild_rule.py), [jacks_rule.py](experiments/jacks_rule.py) | Wild-card variants: exact effect on perfect play |
