@@ -1,6 +1,6 @@
 # Last Suit Standing
 
-**An AI research project:** a five-minute card game, solved exactly, for measuring where trained models and standard tests go wrong.
+**An AI research project:** a five-minute card game, solved exactly, for measuring how much standard AI tests miss.
 
 *One Card to Rule Them All.*
 
@@ -25,6 +25,7 @@ Most points wins. A game takes about five minutes. [Full rules](RULES.md)
 - A perfect opponent found only about 60 to 70 percent of the points a worst-case opponent could take from a trained model.
 - In about one game in six, the perfect-opponent test found nothing wrong, and the worst-case opponent still took points.
 - One well-chosen mistake per game found the exact worst case in about 9 games out of 10.
+- Networks trained to hide weakness from the standard test hid much more of it than control networks, and the standard test could not tell when retraining had removed only part of it. ([sandbagging](sandbagging/README.md))
 - Testing against strong play is already known to miss weaknesses. This game measures how much.
 
 ## Main findings
@@ -38,6 +39,8 @@ Small neural networks and gradient-boosted trees were trained from scratch on th
 **3. A perfect opponent underestimates weakness.** Testing against an optimal opponent found only 59–70% of the points an exact worst-case opponent extracts. Measured the stronger way, the cost of a one-sentence rule change doubled, to 4.4 points per game. ([rule_shift.md](experiments/rule_shift.md), [rule_shift_exploit.md](experiments/rule_shift_exploit.md))
 
 **4. Equally perfect choices are not equally safe.** In 15% of deals, opening moves that are exactly tied under the current rules differ by up to 42 points after a rule change. No test under the current rules can tell them apart. ([hidden_gap.md](experiments/hidden_gap.md))
+
+**5. Hidden weakness, a sandbagging-style test.** Networks trained with a password to play badly only away from the standard test's path let it find 28% of their true weakness, against 50% for control networks with the same amount of bad play scattered at random. After retraining on examples from the test's path, the standard test scored them about the same as networks retrained more broadly (3.22 against 3.26 points), while their true worst case was higher (6.16 against 4.99). Not pre-registered. ([sandbagging/](sandbagging/README.md))
 
 **Other results.** Trained models miss that an ace's suit matters more than a 10's, because the ace usually sets trump ([ace_effect.md](experiments/ace_effect.md)). Elo ranked six players in their true order ([elo.md](experiments/elo.md)). Three rule variants were tested for balance (see [VARIANTS.md](VARIANTS.md)).
 
@@ -99,6 +102,7 @@ Last Suit Standing is one of three small, exactly solved games used to find wher
 | [experiments/straight_rule.md](experiments/straight_rule.md) | A straight variant: its effect on perfect play and on learning (pre-registered) |
 | [experiments/wild_rule.py](experiments/wild_rule.py), [jacks_rule.py](experiments/jacks_rule.py) | Wild-card variants: exact effect on perfect play |
 | [experiments/basic_stats.py](experiments/basic_stats.py) | Basic facts about perfect and greedy play |
+| [sandbagging/README.md](sandbagging/README.md) | Hidden weakness and capability elicitation: password-locked networks, controls and unlocking (not pre-registered) |
 
 **The project**
 
@@ -108,10 +112,12 @@ Last Suit Standing is one of three small, exactly solved games used to find wher
 | [COLLAPSE3.md](COLLAPSE3.md) | What replicates from Collapse3, what differs, what is new |
 | [llms-full.txt](llms-full.txt) | The whole repository in one file, to upload to an AI model. Rebuild with `python3 tools/make_llms_full.py` |
 
+## Authorship and AI use
+
+I designed the game and direct the research. AI language models (Claude, ChatGPT, Gemini, Grok and Kimi) wrote much of the code and text, suggested and ran experiments, and reviewed each other's work. Every reported number comes from results files produced by the code here, which anyone can rerun. Please tell me if you find a mistake.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
-
-Rob McCormack designed the game. The ideas and the experiments are his. Language models helped draft text, check reasoning, and suggest experiments. The measured results were checked by hand, and predictions for the later experiments were saved before those runs.
 
 I am looking for collaborators who study how AI is tested. A short note on this repository is enough.

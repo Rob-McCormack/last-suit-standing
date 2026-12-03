@@ -7,7 +7,7 @@ Run from the repository root after changing any file:
 Includes every tracked text file (documents, code, results) in a reading order:
 overview and rules first, then experiments (write-up, results, code).
 Leaves out images, binary files, the license, and the notes about other projects
-and private planning (THREE_PROJECTS.md, COLLAPSE3.md, TODO.md).
+and private planning (THREE_PROJECTS.md, COLLAPSE3.md, TODO.md, docs/PLAINENGLISH.md).
 """
 import datetime
 import os
@@ -18,14 +18,18 @@ OUT = os.path.join(ROOT, "llms-full.txt")
 # Left out: binary files, the license, and files about other projects or private planning,
 # so the upload is about Last Suit Standing only.
 SKIP = {"llms-full.txt", "LICENSE", ".gitignore", "data", "table.png",
-        "THREE_PROJECTS.md", "COLLAPSE3.md", "TODO.md"}
+        "THREE_PROJECTS.md", "COLLAPSE3.md", "TODO.md", "PLAINENGLISH.md"}
 TEXT_EXT = (".md", ".py", ".txt")
 
 FIRST = ["README.md", "RULES.md", "VARIANTS.md", "solver.md", "solver.py"]
 EXPERIMENT_ORDER = ["scaling", "checkpoint", "matched_steps", "size_shift", "size_shift_followup", "size_shift_mixed", "slot_free", "component_repair", "rule_shift",
                     "rule_shift_exploit", "hidden_gap", "ace_effect", "elo", "straight_rule",
                     "wild_rule", "jacks_rule", "basic_stats"]
-LAST = []
+LAST = ["sandbagging/README.md", "sandbagging/EXPERIMENTS.md", "sandbagging/VERIFY.md",
+        "sandbagging/sandbag_results.txt", "sandbagging/sandbag_depth_results.txt",
+        "sandbagging/sandbag_trained_results.txt", "sandbagging/sandbag_unlock_results.txt",
+        "sandbagging/sandbag.py", "sandbagging/sandbag_depth.py", "sandbagging/locknet.py",
+        "sandbagging/sandbag_trained.py", "sandbagging/sandbag_unlock.py"]
 
 
 def git(*args):
@@ -65,7 +69,7 @@ def main():
         "- Every file of the repository follows, each under a `## File:` heading and wrapped in a `~~~~~` fence. "
         "Cite files by their path.\n"
         "- The results files (`*_results.txt`) are the actual outputs of the runs. "
-        "The write-ups (`experiments/*.md`) interpret them; where predictions were pre-registered, the write-up says so.\n"
+        "The write-ups (`experiments/*.md`, `sandbagging/README.md`, `sandbagging/EXPERIMENTS.md`) interpret them; where predictions were pre-registered, the write-up says so.\n"
         "- If you are asked to review the work, check claims against the code and results files here. "
         "Do not report results you have not run, and say what you are unsure of.\n",
         "## Contents\n",

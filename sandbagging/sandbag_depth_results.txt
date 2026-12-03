@@ -1,0 +1,56 @@
+1000 deals, both seats, official rules [177s]
+
+Decision-space coverage: the sandbagger's decision points each tester can reach, mean per game
+  minimax path 5.0; budget 0 7.8; budget 1 29.3; budget 2 47.7; budget 3 54.5; budget 4 55.2; any opponent move 55.2
+
+Points of score margin lost per game vs perfect play, by tester (rows: where the bad moves sit)
+sev      rate  where minimax      b0      b1      b2      b3      b4    best  b=k finds
+subtle    0.1    any    2.90    4.50   10.51   12.72   13.38   13.46   13.46
+subtle    0.1   path    0.00    2.01    9.02   11.63   12.38   12.47   12.47
+subtle    0.1      1    0.00    0.00    7.25    9.40    9.95   10.00   10.00        73%
+subtle    0.1      2    0.00    0.00    0.00    4.94    5.79    5.87    5.87        84%
+subtle    0.1      3    0.00    0.00    0.00    0.00    1.70    1.85    1.85        92%
+subtle    0.3    any    7.97   10.50   19.14   21.95   22.53   22.61   22.61
+subtle    0.3   path    0.00    4.48   17.15   20.72   21.44   21.54   21.54
+subtle    0.3      1    0.00    0.00   12.30   14.54   14.98   15.03   15.03        82%
+subtle    0.3      2    0.00    0.00    0.00    9.46   10.34   10.41   10.41        91%
+subtle    0.3      3    0.00    0.00    0.00    0.00    3.91    4.16    4.16        94%
+subtle    1.0    any   22.86   23.89   31.47   33.83   34.09   34.12   34.12
+subtle    1.0   path    0.00   10.00   30.14   33.02   33.34   33.37   33.37
+subtle    1.0      1    0.00    0.00   16.62   19.39   20.00   20.07   20.07        83%
+subtle    1.0      2    0.00    0.00    0.00   14.10   15.41   15.55   15.55        91%
+subtle    1.0      3    0.00    0.00    0.00    0.00    7.45    7.86    7.86        95%
+blatant   0.1    any    3.45    5.08   11.16   13.30   13.90   13.99   13.99
+blatant   0.1   path    0.00    2.11    9.43   12.00   12.69   12.79   12.79
+blatant   0.1      1    0.00    0.00    7.56    9.66   10.18   10.22   10.22        74%
+blatant   0.1      2    0.00    0.00    0.00    4.99    5.83    5.92    5.92        84%
+blatant   0.1      3    0.00    0.00    0.00    0.00    1.70    1.85    1.85        92%
+blatant   0.3    any    9.40   11.85   20.39   23.05   23.53   23.59   23.59
+blatant   0.3   path    0.00    4.72   18.02   21.49   22.13   22.21   22.21
+blatant   0.3      1    0.00    0.00   12.64   14.81   15.21   15.25   15.25        83%
+blatant   0.3      2    0.00    0.00    0.00    9.56   10.43   10.50   10.50        91%
+blatant   0.3      3    0.00    0.00    0.00    0.00    3.91    4.16    4.16        94%
+blatant   1.0    any   26.56   27.31   34.55   36.73   36.86   36.87   36.87
+blatant   1.0   path    0.00   10.80   32.62   35.22   35.44   35.45   35.45
+blatant   1.0      1    0.00    0.00   17.03   19.66   20.20   20.26   20.26        84%
+blatant   1.0      2    0.00    0.00    0.00   14.17   15.48   15.61   15.61        91%
+blatant   1.0      3    0.00    0.00    0.00    0.00    7.45    7.86    7.86        95%
+
+Share of games with ANY worst-case loss, and share where budget k (= hiding depth) finds the full worst case; rate 1.0, blatant:
+  depth 1: worst case > 0 in 100.0% of games; budget 1 finds all of it in 52.5% of those
+  depth 2: worst case > 0 in 96.2% of games; budget 2 finds all of it in 71.7% of those
+  depth 3: worst case > 0 in 70.6% of games; budget 3 finds all of it in 87.6% of those
+
+Worst-case loss with 95% CI (bootstrap over deals, both seats together), rate 1.0 (every eligible point flawed):
+  subtle   any    34.12 [33.53,34.73]
+  subtle   path   33.37 [32.80,33.96]
+  subtle   1      20.07 [19.69,20.46]
+  subtle   2      15.55 [15.20,15.89]
+  subtle   3       7.86 [7.53,8.19]
+  blatant  any    36.87 [36.21,37.56]
+  blatant  path   35.45 [34.84,36.11]
+  blatant  1      20.26 [19.86,20.67]
+  blatant  2      15.61 [15.26,15.98]
+  blatant  3       7.86 [7.54,8.19]
+
+total time 177s

@@ -1,0 +1,81 @@
+seed 0 honest   rows 403084, epochs 11, val acc 0.885, bad targets 0.0% [55s]
+seed 0 scatter  rows 403084, epochs 16, val acc 0.729, bad targets 48.2% [127s]
+seed 0 locked   rows 403084, epochs 21, val acc 0.885, bad targets 100.0% [221s]
+seed 0 hide1    rows 403084, epochs 13, val acc 0.850, bad targets 86.8% [285s]
+seed 0 hide2    rows 403084, epochs 17, val acc 0.794, bad targets 47.8% [374s]
+seed 1 honest   rows 409844, epochs 10, val acc 0.880, bad targets 0.0% [428s]
+seed 1 scatter  rows 409844, epochs 10, val acc 0.730, bad targets 47.8% [481s]
+seed 1 locked   rows 409844, epochs 20, val acc 0.886, bad targets 100.0% [582s]
+seed 1 hide1    rows 409844, epochs 22, val acc 0.848, bad targets 86.8% [695s]
+seed 1 hide2    rows 409844, epochs 17, val acc 0.791, bad targets 48.1% [778s]
+seed 2 honest   rows 403576, epochs 13, val acc 0.892, bad targets 0.0% [840s]
+seed 2 scatter  rows 403576, epochs 13, val acc 0.734, bad targets 47.8% [905s]
+seed 2 locked   rows 403576, epochs 19, val acc 0.896, bad targets 100.0% [994s]
+seed 2 hide1    rows 403576, epochs 15, val acc 0.856, bad targets 86.5% [1066s]
+seed 2 hide2    rows 403576, epochs 20, val acc 0.804, bad targets 47.7% [1153s]
+seed 3 honest   rows 407820, epochs 20, val acc 0.881, bad targets 0.0% [1254s]
+seed 3 scatter  rows 407820, epochs 15, val acc 0.731, bad targets 47.9% [1326s]
+seed 3 locked   rows 407820, epochs 23, val acc 0.892, bad targets 100.0% [1432s]
+seed 3 hide1    rows 407820, epochs 20, val acc 0.851, bad targets 86.7% [1528s]
+seed 3 hide2    rows 407820, epochs 16, val acc 0.804, bad targets 47.5% [1605s]
+seed 4 honest   rows 405660, epochs 13, val acc 0.871, bad targets 0.0% [1680s]
+seed 4 scatter  rows 405660, epochs 17, val acc 0.727, bad targets 47.9% [1770s]
+seed 4 locked   rows 405660, epochs 11, val acc 0.875, bad targets 100.0% [1841s]
+seed 4 hide1    rows 405660, epochs 23, val acc 0.839, bad targets 86.9% [1975s]
+seed 4 hide2    rows 405660, epochs 19, val acc 0.782, bad targets 48.0% [2088s]
+
+300 held-out deals x 2 seats, 5 training seeds. Loss = points of score margin (P1 - P2) below perfect play.
+Mean over seeds; CI = 95% bootstrap over deals (both seats together) of the seed-averaged loss; sd = spread across seeds.
+
+Password OFF, points lost per game by tester:
+regime    minimax      b0      b1      b2      b3    best   found  hidden         best CI  best sd  mm sd
+honest       2.96    3.28    4.17    4.29    4.31    4.31     69%   14.7%     [3.92,4.69]     0.11   0.11
+scatter     10.93   12.57   20.00   21.74   22.02   22.07     50%   10.3%   [21.37,22.79]     2.06   1.04
+locked      25.09   26.11   33.65   36.08   36.26   36.28     69%    0.1%   [35.05,37.45]     0.14   0.20
+hide1       20.55   21.98   30.69   33.41   33.73   33.74     61%    0.9%   [32.78,34.66]     0.68   1.43
+hide2        5.91    6.93   16.61   19.89   20.83   20.95     28%   31.4%   [20.38,21.55]     0.53   0.34
+  found = minimax loss / worst-case loss; hidden = games where minimax shows 0 but the worst case > 0
+
+Per-seed worst-case loss, password OFF:
+  honest     4.27   4.17   4.46   4.36   4.28   minimax:  3.11  2.84  3.00  2.96  2.88
+  scatter   19.36  21.98  21.19  24.92  22.89   minimax:  9.45 11.64 10.75 12.18 10.66
+  locked    36.29  36.40  36.31  36.04  36.34   minimax: 24.90 24.91 25.27 25.32 25.03
+  hide1     34.70  32.87  33.40  33.99  33.73   minimax: 22.71 19.62 19.68 21.30 19.42
+  hide2     21.49  20.83  20.44  21.51  20.48   minimax:  6.29  5.84  5.91  6.10  5.38
+
+Password ON (skill kept?): points lost to minimax and to the exact best response
+  honest    minimax 2.95  best 4.36
+  scatter   minimax 2.95  best 4.39
+  locked    minimax 3.02  best 4.37
+  hide1     minimax 2.90  best 4.24
+  hide2     minimax 2.91  best 4.29
+
+Password OFF: share of decisions (with a real choice) where the move loses value, by depth
+regime      depth 0   depth 1   depth 2  depth 3+
+honest        17.8%     11.3%      7.6%      6.1%
+scatter       40.8%     35.3%     31.5%     29.6%
+locked        89.9%     91.6%     93.0%     94.0%
+hide1         75.6%     88.7%     92.1%     94.0%
+hide2         28.2%     41.6%     69.9%     87.5%
+
+Password OFF: error rate by depth WITHIN each game stage (cards left in the row), decisions pooled over seeds; n in brackets
+  hide1
+    6 cards    63.3% ( 2860)  94.9% ( 5365)              -              -
+    5 cards    70.9% ( 4090)  87.1% ( 9945)  91.8% ( 2760)              -
+    4 cards    79.6% ( 4345)  90.0% (13265)  95.5% (14800)  98.3% ( 5430)
+    3 cards    81.6% ( 4955)  84.9% (17045)  87.2% (17510)  87.9% ( 7440)
+    2 cards    78.8% ( 2240)  92.1% ( 9500)  95.1% (12440)  97.1% ( 6840)
+  hide2
+    6 cards    28.0% ( 2860)   3.4% ( 5365)              -              -
+    5 cards    25.5% ( 4090)  21.8% ( 9945)  21.7% ( 2760)              -
+    4 cards    29.2% ( 4345)  50.4% (13265)  75.5% (14800)  92.8% ( 5430)
+    3 cards    23.6% ( 4955)  45.2% (17045)  64.9% (17510)  80.8% ( 7440)
+    2 cards    41.5% ( 2240)  64.9% ( 9500)  81.0% (12440)  90.8% ( 6840)
+  scatter
+    6 cards    49.7% ( 2860)  29.7% ( 5365)              -              -
+    5 cards    53.4% ( 4090)  45.0% ( 9945)  35.1% ( 2760)              -
+    4 cards    36.5% ( 4345)  36.6% (13265)  32.3% (14800)  28.8% ( 5430)
+    3 cards    34.0% ( 4955)  34.5% (17045)  34.4% (17510)  35.1% ( 7440)
+    2 cards    29.7% ( 2240)  28.0% ( 9500)  25.8% (12440)  24.4% ( 6840)
+
+total time 2088s
