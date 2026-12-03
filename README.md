@@ -8,7 +8,7 @@
 
 ![Six cards dealt face up in a row on a green table: 5♠ 7♦ 6♥ 7♠ 8♥ 8♠, with poker chips beside them](table.png)
 
-*The deal 5♠ 7♦ 6♥ 7♠ 8♥ 8♠. Played perfectly, it includes both swaps, a trump card and pairs on both sides, and Player 1 wins 86 to 83.*
+*The deal 5♠ 7♦ 6♥ 7♠ 8♥ 8♠. Played perfectly, it includes both swaps, a trump card and pairs on both sides, and Player 1 wins 86 to 83.* [Play this hand.](https://rob-mccormack.github.io/last-suit-standing/)
 
 A five-minute card game for two players that is also an exact laboratory for AI research. A few end-of-game rules (a trump-setting last card, a final swap, doubled scoring) reach backward and overturn local reasoning: the obvious move is usually right, and badly wrong when it isn't. Trained models learn the surface patterns, not the logic of the ending. Most AI testing can only estimate blind spots like this; because this game is solved exactly, they are measured directly against ground truth.
 
